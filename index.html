@@ -6,8 +6,8 @@
 <meta name="description" content="Amruta and Prashanth’s wedding invitation · Sunday, 7 February 2027">
 <meta name="theme-color" content="#102a1d">
 <title>ಅಮೃತಾ &amp; ಪ್ರಶಾಂತ | ಶುಭ ವಿವಾಹ</title>
-<link rel="stylesheet" href="style.css">
-<script src="invitation.js" defer></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script src="invitation.js?v=2" defer></script>
 </head>
 <body>
 <main id="top">
@@ -15,18 +15,19 @@
     <div class="cover-inner">
       <p class="blessing">॥ ಶ್ರೀ ಕುಲದೇವತಾ ಪ್ರಸನ್ನ ॥</p>
       <div class="frame">
-        <div class="envelope" aria-hidden="true"><span>ಅ <i>&amp;</i> ಪ್ರ</span></div>
+        <div class="envelope" aria-hidden="true"><span lang="en">A&amp;P</span></div>
         <h1 id="names">ಅಮೃತಾ <span>&amp;</span> ಪ್ರಶಾಂತ</h1>
         <p class="roman" lang="en">Amruta &amp; Prashanth</p>
         <p class="date" lang="en"><time datetime="2027-02-07">Sunday · 7 February 2027</time></p>
-        <a class="button" id="open" href="#invitation">ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ <span lang="en">Open invitation</span></a>
+        <button type="button" class="button" id="open" aria-controls="details" aria-expanded="false">ಆಮಂತ್ರಣ ತೆರೆಯಿರಿ <span lang="en">Open invitation</span></button>
       </div>
     </div>
     <figure class="portrait">
-      <img src="couple.webp" alt="ಅಮೃತಾ ಮತ್ತು ಪ್ರಶಾಂತ" width="1365" height="2048" fetchpriority="high">
+      <img src="couple.webp?v=7313" alt="ಅಮೃತಾ ಮತ್ತು ಪ್ರಶಾಂತ" width="1365" height="2048" fetchpriority="high">
     </figure>
   </section>
 
+  <div id="details" hidden>
   <section class="invitation section" id="invitation">
     <div class="ornament" aria-hidden="true">✦</div>
     <h2 tabindex="-1">ಶುಭ ವಿವಾಹ</h2>
@@ -82,7 +83,8 @@
     <p lang="en">Groom’s residence · Nerlamane (Golimakki)</p>
     <a class="button" id="directions" hidden lang="en">Google Maps directions</a>
   </section>
+  </div>
 </main>
-<footer><a href="#top" lang="en">Amruta &amp; Prashanth</a></footer>
+<footer hidden><a href="#top" lang="en">Amruta &amp; Prashanth</a></footer>
 </body>
 </html>

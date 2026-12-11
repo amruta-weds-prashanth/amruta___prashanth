@@ -1,5 +1,5 @@
 // To update the main photo, replace couple.webp or change this filename.
-const photoFile = "couple.webp";
+const photoFile = "couple.webp?v=7313";
 
 // Paste the family's Google Maps pin URL here to enable the directions button.
 const mapsUrl = "https://maps.app.goo.gl/GQXWLZYWDg8Uce3u8";
@@ -18,8 +18,12 @@ if (mapsUrl) {
 const openLink = document.querySelector("#open");
 const invitationHeading = document.querySelector("#invitation h2");
 openLink.addEventListener("click", () => {
+  document.getElementById("details").hidden = false;
+  document.querySelector("footer").hidden = false;
+  openLink.setAttribute("aria-expanded", "true");
   document.querySelector(".cover").classList.add("opened");
   invitationHeading.focus({ preventScroll: true });
+  document.getElementById("invitation").scrollIntoView();
 });
 
 const countdown = document.querySelector("#countdown");

@@ -28,8 +28,9 @@ a:focus-visible { outline: 3px solid #bb8e42; outline-offset: 5px; }
 .envelope { width: 92px; height: 61px; margin: 0 auto 2rem; position: relative; display: grid; place-items: center; isolation: isolate; border: 1px solid var(--line); border-radius: 3px; perspective: 200px; }
 .envelope::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 79%); background: #9c814a; transform-origin: top; transition: transform .6s ease; }
 .envelope span { position: relative; display: grid; place-items: center; grid-auto-flow: column; gap: 2px; border-radius: 50%; height: 42px; width: 42px; background: var(--gold); color: var(--forest); font-size: .7rem; }
-.envelope i { font-family: var(--serif); }
-.frame:has(.button:hover) .envelope::before, .frame:has(.button:focus-visible) .envelope::before, .opened .envelope::before { transform: rotateX(155deg); }
+.envelope span { font: italic 1rem var(--serif); }
+button.button { background: transparent; font: inherit; }
+.opened .envelope::before { transform: rotateX(155deg); }
 h1 { font-size: clamp(2rem, 3.9vw, 4.6rem); line-height: 1.27; font-weight: 600; }
 h1 span { color: var(--gold); font-family: var(--serif); font-style: italic; font-weight: normal; }
 .roman { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: clamp(1.35rem, 2.6vw, 2.6rem); margin: .55rem 0 1.8rem; }
