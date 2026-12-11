@@ -1,0 +1,74 @@
+@font-face {
+  font-family: Invitation Kannada;
+  src: url(kannada.ttf) format("truetype");
+  font-display: swap;
+}
+:root {
+  --forest: #102a1d;
+  --leaf: #1a4031;
+  --ivory: #f8f1e4;
+  --sage: #edf2e8;
+  --gold: #dfc584;
+  --line: #a88e55;
+  --serif: Georgia, "Times New Roman", serif;
+  font-family: "Invitation Kannada", system-ui, sans-serif;
+  color: var(--forest);
+  background: var(--ivory);
+  scroll-behavior: smooth;
+}
+* { box-sizing: border-box; }
+body, figure, h1, h2, h3, p { margin: 0; }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid #bb8e42; outline-offset: 5px; }
+[hidden] { display: none !important; }
+.cover { display: grid; grid-template-columns: 1fr 1fr; background: var(--forest); color: var(--ivory); min-height: 750px; }
+.cover-inner { padding: clamp(2rem, 5vw, 5rem); display: grid; align-content: center; text-align: center; }
+.blessing { color: var(--gold); margin-bottom: 1.3rem; }
+.frame { padding: clamp(1.5rem, 3vw, 3.8rem) 1rem; border: 1px solid var(--line); outline: 1px solid #a88e5550; outline-offset: 6px; }
+.envelope { width: 92px; height: 61px; margin: 0 auto 2rem; position: relative; display: grid; place-items: center; isolation: isolate; border: 1px solid var(--line); border-radius: 3px; perspective: 200px; }
+.envelope::before { content: ""; position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 50% 79%); background: #9c814a; transform-origin: top; transition: transform .6s ease; }
+.envelope span { position: relative; display: grid; place-items: center; grid-auto-flow: column; gap: 2px; border-radius: 50%; height: 42px; width: 42px; background: var(--gold); color: var(--forest); font-size: .7rem; }
+.envelope i { font-family: var(--serif); }
+.frame:has(.button:hover) .envelope::before, .frame:has(.button:focus-visible) .envelope::before, .opened .envelope::before { transform: rotateX(155deg); }
+h1 { font-size: clamp(2rem, 3.9vw, 4.6rem); line-height: 1.27; font-weight: 600; }
+h1 span { color: var(--gold); font-family: var(--serif); font-style: italic; font-weight: normal; }
+.roman { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: clamp(1.35rem, 2.6vw, 2.6rem); margin: .55rem 0 1.8rem; }
+.date { text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; }
+.button { display: inline-block; text-decoration: none; border: 1px solid var(--gold); color: var(--gold); padding: .8rem 1.3rem; min-height: 48px; margin-top: 1.55rem; border-radius: 2px; cursor: pointer; transition: background .2s, color .2s; }
+.button:hover, .button:focus-visible { background: var(--gold); color: var(--forest); }
+.button span { display: block; font-size: .8rem; margin-top: .24rem; }
+.portrait { position: relative; overflow: hidden; min-height: 0; }
+.portrait img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: center 80%; }
+.section { text-align: center; padding: clamp(3rem, 7.5vw, 7.2rem) max(1.2rem, calc((100% - 990px) / 2)); }
+.section h2 { font-size: clamp(1.7rem, 4vw, 3.1rem); line-height: 1.4; }
+.ornament { color: var(--line); margin-bottom: .6rem; font-size: 1.5rem; }
+.sub { font-family: var(--serif); font-size: 1.15rem; margin-top: .35rem; }
+.message { max-width: 39rem; margin: 1.4rem auto 0; line-height: 1.95; }
+.countdown { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 36rem; margin: 2.5rem auto 0; padding: 1rem 0; border-block: 1px solid #a88e5577; }
+.countdown div + div { border-left: 1px solid #a88e5577; }
+.countdown strong { display: block; font: 2rem var(--serif); font-variant-numeric: tabular-nums; }
+.countdown span { font-size: clamp(.65rem, 2.6vw, .9rem); }
+.schedule { background: var(--sage); }
+.grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.5rem; margin: 2.4rem auto 0; }
+article { padding: 1.8rem 1rem; border-top: 1px solid #a88e5588; }
+article h3 { margin: .5rem 0; font-size: 1.4rem; }
+article p { line-height: 1.7; margin-top: .35rem; }
+.event-time { font-family: var(--serif); font-size: 3rem; }
+.event-time small { font-size: 1.05rem; }
+.venue { background: var(--leaf); color: var(--ivory); }
+.venue p { margin-top: .8rem; }
+footer { background: var(--forest); color: var(--gold); text-align: center; padding: 1.6rem; font: italic 1.2rem var(--serif); }
+footer a { text-decoration: none; }
+@media (max-width: 720px) {
+  .cover { grid-template-columns: 1fr; min-height: auto; }
+  .cover-inner { padding: 2.4rem 1.5rem 2.1rem; }
+  .portrait { height: min(105vw, 620px); }
+  .envelope { margin-bottom: 1.3rem; }
+  .grid { gap: .65rem; }
+  article { padding-inline: .35rem; }
+  .families .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before { transition: none !important; }
+}
