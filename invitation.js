@@ -24,54 +24,7 @@ openLink.addEventListener("click", () => {
   document.querySelector(".cover").classList.add("opened");
   invitationHeading.focus({ preventScroll: true });
   document.getElementById("invitation").scrollIntoView();
-  startMusic();
 });
-
-function startMusic() {
-  const frame = document.getElementById("player");
-  if (frame.hasAttribute("src")) return;
-
-  const track = "-2w18bd-ZQ4";
-  const parameters = new URLSearchParams({
-    enablejsapi: 1, origin: location.origin, playsinline: 1,
-    autoplay: 1, loop: 1, playlist: track
-  });
-  frame.src = "https://www.youtube.com/embed/" + track + "?" + parameters;
-
-  // Native YouTube controls remain available if the API is blocked.
-  const toggle = document.getElementById("music-toggle");
-  window.onYouTubeIframeAPIReady = () => {
-    const player = new YT.Player("player", {
-      events: {
-        onReady() {
-          player.setVolume(25);
-          toggle.hidden = false;
-          updateLabel();
-        },
-        onStateChange: updateLabel,
-        onAutoplayBlocked: updateLabel,
-        onError() { toggle.hidden = true; }
-      }
-    });
-
-    function playing() {
-      const state = player.getPlayerState();
-      return state === YT.PlayerState.PLAYING || state === YT.PlayerState.BUFFERING;
-    }
-
-    function updateLabel() {
-      toggle.textContent = playing() ? "Pause music" : "Play music";
-    }
-
-    toggle.addEventListener("click", () => {
-      if (playing()) player.pauseVideo();
-      else player.playVideo();
-    });
-  };
-  const api = document.createElement("script");
-  api.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(api);
-}
 
 const countdown = document.querySelector("#countdown");
 const wedding = new Date(document.querySelector(".event-time time").dateTime);
