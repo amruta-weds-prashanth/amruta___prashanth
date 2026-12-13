@@ -58,7 +58,7 @@ article p { line-height: 1.7; margin-top: .35rem; }
 .event-time small { font-size: 1.05rem; }
 .venue { background: var(--leaf); color: var(--ivory); }
 .venue p { margin-top: .8rem; }
-footer { background: var(--forest); color: var(--gold); text-align: center; padding: 1.6rem; font: italic 1.2rem var(--serif); }
+footer { background: var(--forest); color: var(--gold); text-align: center; padding: 1.6rem 1rem 5rem; font: italic 1.2rem var(--serif); }
 footer a { text-decoration: none; }
 @media (max-width: 720px) {
   .cover { grid-template-columns: 1fr; min-height: auto; }
@@ -72,4 +72,29 @@ footer a { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before { transition: none !important; }
+}
+
+#music-toggle {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .6rem 1rem;
+  background: var(--forest);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 2rem;
+  font: 1rem var(--serif);
+  cursor: pointer;
+}
+#music-toggle:focus-visible { outline: 3px solid var(--line); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  #music-toggle.playing span:first-child { animation: melody 1.6s ease-in-out infinite; }
+}
+@keyframes melody {
+  50% { transform: translateY(-2px) rotate(8deg); }
 }

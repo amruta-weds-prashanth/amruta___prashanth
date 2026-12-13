@@ -15,6 +15,28 @@ if (mapsUrl) {
   directions.hidden = false;
 }
 
+const music = document.getElementById("music");
+const musicToggle = document.getElementById("music-toggle");
+const musicLabel = document.getElementById("music-label");
+
+function showMusicState() {
+  musicToggle.classList.toggle("playing", !music.paused);
+  musicLabel.textContent = music.paused ? "Play music" : "Pause music";
+}
+
+function playMusic() {
+  if (music.error) music.load();
+  music.play().catch(showMusicState);
+}
+
+music.addEventListener("play", showMusicState);
+music.addEventListener("pause", showMusicState);
+music.addEventListener("error", () => music.pause());
+musicToggle.addEventListener("click", () => {
+  if (music.paused) playMusic();
+  else music.pause();
+});
+
 const openLink = document.querySelector("#open");
 const invitationHeading = document.querySelector("#invitation h2");
 openLink.addEventListener("click", () => {
@@ -22,6 +44,10 @@ openLink.addEventListener("click", () => {
   document.querySelector("footer").hidden = false;
   openLink.setAttribute("aria-expanded", "true");
   document.querySelector(".cover").classList.add("opened");
+  if (musicToggle.hidden) {
+    musicToggle.hidden = false;
+    playMusic();
+  }
   invitationHeading.focus({ preventScroll: true });
   document.getElementById("invitation").scrollIntoView();
 });
